@@ -34,6 +34,21 @@ export function autoDetail(site) {
   };
 }
 
+// Titre tire de l'adresse d'une fiche Apimo :
+//   .../vente+maison+vence+elegante-villa-renovee-avec-vue-mer+87444805 -> "Elegante villa renovee avec vue mer"
+//   .../vente/maison/vence/elegante-villa/87444805                       -> "Elegante villa"
+export function titleFromUrl(u) {
+  let segs;
+  try { segs = decodeURIComponent(new URL(u).pathname).split('/').filter(Boolean); } catch { return ''; }
+  let seg = segs.pop() || '';
+  if (/^\d+$/.test(seg)) seg = segs.pop() || '';
+  const parts = seg.split('+');
+  if (parts.length > 1 && /^\d+$/.test(parts[parts.length - 1])) parts.pop();
+  const slug = (parts.length > 1 ? parts[parts.length - 1] : parts[0]).replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!/[a-z]{3,}/i.test(slug)) return '';
+  return (slug.charAt(0).toUpperCase() + slug.slice(1)).slice(0, 140);
+}
+
 // Pages suivantes d'une liste (?page=2, /page/2/, /vente/2...) : meme site,
 // meme chemin de base, seul le numero change.
 function nextPages($, baseUrl) {
@@ -232,6 +247,7 @@ export async function genericScrape(site, stats = null) {
 
   // titres tires d'une adresse "....-1-510v764m.html" : on retire la reference technique
   for (const r of collected.values()) {
+    if (site.titleFromUrl) { const t = titleFromUrl(r.url); if (t) r.title = t; }
     if (r.title) r.title = r.title.replace(/\s*\b\d+\s+\d+v\d+[a-z]{0,3}(\.html?)?$/i, '').trim();
   }
 
