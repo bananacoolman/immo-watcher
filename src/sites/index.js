@@ -35,6 +35,7 @@ import despallieres from './despallieres.js';
 import laclerouge from './laclerouge.js';
 import hoedemaker from './hoedemaker.js';
 import immoazur from './immoazur.js';
+import chestertons from './chestertons.js';
 
 export const SITES = [
   // Grandes enseignes
@@ -47,6 +48,8 @@ export const SITES = [
   burns, saintpaulimmo, rgimmobilier, immobilieremb, leandri, labellepierre, mriviera, despallieres,
   lubiana, rivierahunt, puccetti, vencerealestate, atrio, immoazur, laclerouge, hoedemaker,
   carlton, mgpalm, gubernatis, century21, orpi, era,
+  // Ajout decembre 2026
+  chestertons,
 ].filter((s) => s.enabled);
 
 // Toutes les agences configurees (y compris desactivees) : pour le mode sonde.
@@ -55,5 +58,5 @@ export const ALL_SITES = [
   saintpaulproperties, realimmo, lacanopee, lemasprovencal, brison, tslimmo, pap,
   burns, saintpaulimmo, rgimmobilier, immobilieremb, leandri, labellepierre, mriviera, despallieres,
   lubiana, rivierahunt, puccetti, vencerealestate, atrio, immoazur, laclerouge, hoedemaker,
-  carlton, mgpalm, gubernatis, century21, orpi, era,
+  carlton, mgpalm, gubernatis, century21, orpi, era, chestertons,
 ];
